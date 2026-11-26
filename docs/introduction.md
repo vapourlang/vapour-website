@@ -1,6 +1,6 @@
 # Introduction
 
-Vapour is a typed superset of R.
+Vapour is a typed language that transpiles to R.
 
 Vapour code is bound to be different from R and will likely be
 more verbose. The aim of the language is to make (R) code more readable,

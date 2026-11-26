@@ -9,7 +9,7 @@ import { vapour } from "./src/theme";
 
 const config = {
   title: "Vapour",
-  tagline: "Typed superset of R",
+  tagline: "Typed language that transpiles to R",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
