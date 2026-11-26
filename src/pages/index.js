@@ -36,6 +36,15 @@ function HomepageHeader() {
   );                       
 }                           
                             
+const lineNumberStyle = {
+  display: "inline-block",
+  minWidth: "1.5rem",
+  marginRight: "1.25rem",
+  textAlign: "right",
+  opacity: 0.5,
+  userSelect: "none",
+};
+
 function ExampleCode() {   
   const code = `type person: object {
   age: int,
@@ -96,7 +105,7 @@ john <- create("John") |>
           <pre style={style}>
             {tokens.map((line, i) => (
               <div key={i} {...getLineProps({ line })}>
-                <span>{i + 1}</span>
+                <span style={lineNumberStyle}>{i + 1}</span>
                 {line.map((token, key) => (
                   <span key={key} {...getTokenProps({ token })} />
                 ))}
@@ -112,7 +121,7 @@ john <- create("John") |>
           <pre style={style}>
             {tokens.map((line, i) => (
               <div key={i} {...getLineProps({ line })}>
-                <span>{i + 1}</span>
+                <span style={lineNumberStyle}>{i + 1}</span>
                 {line.map((token, key) => (
                   <span key={key} {...getTokenProps({ token })} />
                 ))}
