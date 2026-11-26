@@ -1,4 +1,11 @@
 .install {
-  max-width: 48rem;
-  margin: 2rem auto 0;
+  max-width: 40rem;
+  margin: 2.5rem auto 2rem;
+  text-align: left;
+}
+
+.note {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 0;
 }

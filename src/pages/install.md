@@ -16,6 +16,38 @@ We intend on removing this requirement in the long-term.
 
 Install the CLI in any way you prefer.
 
+## Script
+
+On Linux and macOS, the install script downloads the latest release for your
+platform, verifies its checksum, and places `vapour` in `~/.local/bin`.
+
+```bash
+curl -fsSL https://vapour.run/install.sh | sh
+```
+
+If `~/.local/bin` is not on your `PATH`, the script asks before adding it to
+your shell startup file (e.g. `~/.bashrc` or `~/.zshrc`); it never edits files
+without your confirmation.
+
+Options are passed after `sh -s --`:
+
+```bash
+# add to PATH without asking
+curl -fsSL https://vapour.run/install.sh | sh -s -- --yes
+
+# never edit shell startup files
+curl -fsSL https://vapour.run/install.sh | sh -s -- --no-modify-path
+```
+
+Environment variables:
+
+- `VAPOUR_VERSION`: release to install, e.g. `v0.0.6` (defaults to latest)
+- `VAPOUR_INSTALL_DIR`: where to install the binary (defaults to `~/.local/bin`)
+
+```bash
+curl -fsSL https://vapour.run/install.sh | sudo VAPOUR_INSTALL_DIR=/usr/local/bin sh
+```
+
 ## Go
 
 If you have go installed you can install it directly from Github.
