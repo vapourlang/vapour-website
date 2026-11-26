@@ -9,7 +9,6 @@ import { Highlight, themes} from "prism-react-renderer"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Why from '../components/Why';
-import Admonition from '@theme/Admonition';
 
 import styles from './index.module.css';
 import Intro from '../components/Intro';
@@ -31,12 +30,6 @@ function HomepageHeader() {
             to="/get-started">
             Get Started
           </Link>
-        </div>
-        <div style={{marginTop: "4rem"}}>
-          <Admonition type="warning" title="Early alpha">
-            <p>Vapour is extremely young, the syntax might change, things will break, expect bugs.</p>
-            <p>But please help the language mature 🙂</p>
-          </Admonition>
         </div>
       </div>                
     </header>               

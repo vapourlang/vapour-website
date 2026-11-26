@@ -72,7 +72,7 @@ const config = {
         },
         items: [
           { to: "/install", label: "Install", position: "left" },
-          { to: "/lsp", label: "Editor", position: "left" },
+          { to: "/LSP", label: "Editor", position: "left" },
           { to: "/cli", label: "CLI", position: "left" },
           { to: "/repl", label: "REPL", position: "left" },
           {
@@ -86,7 +86,6 @@ const config = {
           {
             type: 'docsVersionDropdown',
             position: 'right',
-            dropdownItemsAfter: [{to: '/versions', label: 'All versions'}],
             dropdownActiveClassDisabled: true,
           },
           {
@@ -108,7 +107,7 @@ const config = {
               },
               {
                 label: "Docs",
-                to: "/docs",
+                to: "/docs/introduction",
               },
             ],
           },

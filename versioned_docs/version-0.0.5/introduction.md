@@ -28,6 +28,6 @@ This step enables pre-processing the written code to flag flagrant
 errors, warn of potential issues, or simply hint at things that could
 be improved.
 
-Thanks to the [Language Server Protocol](/lsp) you can have all these
+Thanks to the [Language Server Protocol](/LSP) you can have all these
 checks in your IDE as you write the code, make sure you have your editor
 setup correctly to enjoy these features.
