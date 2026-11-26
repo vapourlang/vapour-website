@@ -13,6 +13,7 @@ import Admonition from '@theme/Admonition';
 
 import styles from './index.module.css';
 import Intro from '../components/Intro';
+import Install from '../components/Install';
 import { vapour } from '../theme';
 import AsciinemaWidget from '../components/Cast';
 
@@ -43,55 +44,55 @@ function HomepageHeader() {
 }                           
                             
 function ExampleCode() {   
-  const code = `   type person: object {
-     age: int,              
-     name: char             
-   }                       
-                            
-   func create(name: char): person {
-     return person(name = name)
-   }                        
-                           
-  @generic                  
-  func (p: any) set_age(age: int, ...: any): any
+  const code = `type person: object {
+  age: int,
+  name: char
+}
 
-  @default                  
-  func(p: any) set_age(age: int): null {
-    stop("not implemented")
-  }
+func create(name: char): person {
+  return person(name = name)
+}
 
-  func(p: person) set_age(age: int): person {
-    p$age = age
-    return p
-  }
+@generic
+func (p: any) set_age(age: int, ...: any): any
 
-  let john: person = create("John") |>
-    set_age(36)`
+@default
+func (p: any) set_age(age: int, ...: any): null {
+  stop("not implemented")
+}
 
-  const coder = `   create <- function(name: char) {
-     return(structure(
-       list(
-         name = name
-       ),
-       class = c("person", "list")
-     )
-   })
+func (p: person) set_age(age: int, ...: any): person {
+  p$age = age
+  return p
+}
 
-  set_age <- function(p, ...) {
-    UseMethod("set_age")
-  }
+let john: person = create("John") |>
+  set_age(36)`
 
-  set_age.default <- function(p, age) {
-    stop("not implemented")
-  }
+  const coder = `create <- function(name) {
+  return(structure(
+    list(
+      name = name
+    ),
+    class = c("person", "list")
+  ))
+}
 
-  set_age.person <- function(p, age) {
-    attr(p, "age") <- age
-    return(p)
-  }
+set_age <- function(p, age, ...) {
+  UseMethod("set_age")
+}
 
-  john <- create("John") |>
-    set_age(36)`
+set_age.default <- function(p, age, ...) {
+  stop("not implemented")
+}
+
+set_age.person <- function(p, age, ...) {
+  p$age <- age
+  return(p)
+}
+
+john <- create("John") |>
+  set_age(36)`
 
   return (
   <section className="container" style={{marginTop: "0rem"}}>
@@ -144,6 +145,7 @@ export default function Home() {
         <Intro />
         <Why />
         <ExampleCode></ExampleCode>
+        <Install />
         <Contribute />
         <Roadmap />
       </main>
