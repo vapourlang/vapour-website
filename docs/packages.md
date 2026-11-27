@@ -59,6 +59,8 @@ dir.create("inst")
 ## 4. Write 
 
 Write some vapour code in the created `vp` directory.
+Roxygen2 comments (`#'`) are copied to the R code as-is
+so you can document your package as you normally would.
 
 ```vapour
 #' Add one

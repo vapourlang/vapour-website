@@ -132,6 +132,106 @@ add = function(x) {
 </TabItem>
 </Tabs>
 
+## Arguments
+
+### Default values
+
+Arguments can have default values, as in R.
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+func greet(name: char = "World"): char {
+  return sprintf("Hello, %s", name)
+}
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+greet = function(name = "World") {
+  return(sprintf("Hello, %s", name))
+}
+```
+
+</TabItem>
+</Tabs>
+
+### Calling functions
+
+Vapour checks calls to the functions you declare:
+the type of each argument, that named arguments exist,
+and that you do not pass too many arguments.
+
+```vapour
+func add(x: int, y: int = 2): int {
+  stopifnot(!missing(x))
+  return x + y
+}
+
+# this works
+add(1)
+add(y = 3, x = 1)
+
+# will fail, argument #1 expects int
+add("a")
+
+# will fail, there is no parameter z
+add(1, z = 2)
+```
+
+Parameters must be unique.
+
+```vapour
+# will fail, x is duplicated
+func add(x: int, x: int): int {
+  return x
+}
+```
+
+### Variadic arguments
+
+Use `...` for variadic arguments, it must be given a type like any other argument.
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+func log_all(...: any): null {
+  print(paste(...))
+}
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+log_all = function(...) {
+  print(paste(...))
+}
+```
+
+</TabItem>
+</Tabs>
+
+### Multiple return types
+
+A function can return one of multiple types, separate the types with `|`.
+
+```vapour
+func parse_id(x: char): int | char {
+  stopifnot(!missing(x))
+
+  if(x == "") {
+    return "unknown"
+  }
+
+  return as.integer(x)
+}
+```
+
 ## Anonymous Functions
 
 Anonymous functions are declared as shown below, inspired from Javascript,
@@ -193,6 +293,12 @@ rename.car = function(c, name) {
 
 </TabItem>
 </Tabs>
+
+Declaring a generic with `@generic` is optional, without it only the
+method (`rename.car` above) is created, which is what you want when adding
+a method to an existing generic, e.g.: `print` or `format`.
+
+Vapour lets you know if you define the same method twice on a type.
 
 By default the class of an object is the name of its type,
 followed by the underlying R type, e.g.: `c("car")` for a `struct`,
@@ -271,3 +377,23 @@ set_id.user <- function(u, id) {
 
 </TabItem>
 </Tabs>
+
+## Names
+
+Functions cannot share a name with a type, nor with a function from base R.
+
+```vapour
+type user: object {
+  name: char
+}
+
+# will fail, user is a type
+func user(): null {
+  print("hello")
+}
+
+# will fail, paste is a base R function
+func paste(x: char): char {
+  return x
+}
+```

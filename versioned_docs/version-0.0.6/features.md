@@ -126,6 +126,47 @@ func foo(): int {
 }
 ```
 
+## Parent assignment
+
+When assigning to a parent variable with `<-` (`<<-` in R),
+Vapour checks that the variable exists.
+
+```vapour
+let count: int = 0
+
+func increment(): null {
+  count <- count + 1
+}
+
+func reset(): null {
+  # will fail, total does not exist
+  total <- 0
+}
+```
+
+## Iteration
+
+Vapour checks that what you loop over can be iterated.
+
+```vapour
+type person: struct {
+  char,
+  name: char
+}
+
+let p: person = person("a", name = "John")
+
+# will fail, a struct cannot be iterated
+for(let x: char in p) {
+  print(x)
+}
+```
+
+## Function calls
+
+Vapour checks the arguments passed to functions you declare,
+see [functions](/docs/functions#calling-functions).
+
 ## Missing check
 
 Vapour will warn you if variables used within functions might be missing.

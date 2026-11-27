@@ -11,7 +11,8 @@
         "variables",
         "functions",
         "packages",
-        "io"
+        "io",
+        "diagnostics"
       ]
     },
     {

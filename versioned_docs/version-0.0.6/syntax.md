@@ -144,6 +144,110 @@ while(i < 3) {
 
 :::
 
+## Strings
+
+Strings can use double or single quotes.
+
+```vapour
+let x: char = "hello"
+let y: char = 'world'
+```
+
+## Comments
+
+Comments start with `#`, roxygen2 comments (`#'`) are kept as-is in the
+transpiled code so you can document [packages](/docs/packages).
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+#' Add one
+#' @param x An integer
+#' @export
+func add_one(x: int): int {
+  # this is a comment
+  stopifnot(!missing(x))
+  return x + 1
+}
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+#' Add one
+#' @param x An integer
+#' @export
+add_one = function(x) {
+  # this is a comment
+  stopifnot(!missing(x))
+  return(x + 1)
+}
+```
+
+</TabItem>
+</Tabs>
+
+## Operators
+
+Operators are the same as in R.
+
+- Arithmetic: `+`, `-`, `*`, `/`, `^`, `%%`
+- Comparison: `==`, `!=`, `<`, `>`, `<=`, `>=`
+- Logical: `&&`, `||`, `!`
+- Custom infix operators, e.g.: `%in%`, `%>%`
+
+```vapour
+let x: int = 10
+let ok: bool = x > 1 && x <= 20
+let z: num = x %% 3 + x ^ 2
+```
+
+## Indexing
+
+Use `[`, `[[`, and `$` as in R.
+
+```vapour
+let x: int = (10, 20, 30)
+let first: int = x[1]
+
+x[2] = 25
+```
+
+## Pipe
+
+The native pipe `|>` is supported.
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+let x: num = (1, 2, 3) |>
+  sum()
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+x = c(1, 2, 3) |>
+  sum()
+```
+
+</TabItem>
+</Tabs>
+
+## Namespaces
+
+Call functions from other packages with `::`, or `:::` for unexported
+functions, Vapour checks that the package is installed and that it
+exports the function (see [features](/docs/features#packages--functions)).
+
+```vapour
+let x: char = tools::toTitleCase("hello")
+```
+
 ## Return
 
 In Vapour `return` is a keyword, not a function.
