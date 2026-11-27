@@ -1,10 +1,8 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Global styles. Palette unchanged from the original site; the --vp-* tokens
+ * below are derived from it and used by the homepage components.
  */
 
-/* You can override the default Infima variables here. */
 :root {
   --ifm-color-primary: #5b21b6;
   --ifm-color-primary-dark: #4c1d95;
@@ -13,19 +11,36 @@
   --ifm-color-primary-light: #6d28d9;
   --ifm-color-primary-lighter: #7c3aed;
   --ifm-color-primary-lightest: #7c3aed;
-  --ifm-code-font-size: 95%;
+  --ifm-code-font-size: 92%;
   --ifm-background-color: #fff;
   --docusaurus-highlighted-code-line-bg: #ececec;
+
+  --ifm-global-radius: 10px;
+  --ifm-button-border-radius: 10px;
+  --ifm-code-border-radius: 6px;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-heading-font-weight: 750;
+
+  --vp-surface: #fff;
+  --vp-surface-2: #faf8ff;
+  --vp-border: #ece8f4;
+  --vp-border-strong: #ddd3f0;
+  --vp-muted: #5b5670;
+  --vp-glow: rgba(124, 58, 237, 0.14);
+  --vp-glow-soft: rgba(91, 33, 182, 0.08);
+  --vp-grid: rgba(91, 33, 182, 0.06);
+  --vp-icon-bg: #f3edff;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
   --ifm-color-primary: #f3f3f3;
   --ifm-color-primary-dark: #bc92fd;
   --ifm-color-primary-darker: #af7cfd;
   --ifm-color-primary-darkest: #863bfc;
   --ifm-color-primary-light: #f2eaff;
-  --ifm-color-primary-lighter: #ffffff;
+  --ifm-color-primary-lighter: #bc92fd;
   --ifm-color-primary-lightest: #ffffff;
   --ifm-background-color: #211533 !important;
   --ifm-navbar-background-color: #1b102a !important;
@@ -36,4 +51,188 @@
   --ifm-hero-background-color: #1b102a;
   --docusaurus-highlighted-code-line-bg: #8358c3;
   --ifm-link-color: #af7cfd;
+
+  --vp-surface: #281a3d;
+  --vp-surface-2: #1b102a;
+  --vp-border: rgba(255, 255, 255, 0.08);
+  --vp-border-strong: rgba(188, 146, 253, 0.28);
+  --vp-muted: #c4bad6;
+  --vp-glow: rgba(134, 59, 252, 0.28);
+  --vp-glow-soft: rgba(134, 59, 252, 0.14);
+  --vp-grid: rgba(255, 255, 255, 0.04);
+  --vp-icon-bg: rgba(188, 146, 253, 0.14);
+}
+
+/* Logo is dark purple; lift it in dark mode so it stays readable. */
+[data-theme='dark'] img[src$='vapour.png'],
+[data-theme='dark'] .navbar__logo img {
+  filter: brightness(0) invert(0.95);
+}
+
+/* ---------- Navbar: translucent, hairline border ---------- */
+.navbar {
+  backdrop-filter: saturate(180%) blur(10px);
+  background-color: color-mix(in srgb, var(--ifm-background-color) 82%, transparent);
+  border-bottom: 1px solid var(--vp-border);
+}
+
+[data-theme='dark'] .navbar {
+  background-color: rgba(27, 16, 42, 0.82) !important;
+}
+
+.navbar__title {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.navbar__link {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* ---------- Announcement bar ---------- */
+div[class*='announcementBar'] {
+  border-bottom: 1px solid var(--vp-border);
+  font-size: 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.button--primary {
+  box-shadow: 0 6px 18px -6px rgba(91, 33, 182, 0.55);
+}
+
+.button--primary:hover {
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .button--primary {
+  color: #1b102a;
+  box-shadow: 0 6px 22px -8px rgba(188, 146, 253, 0.6);
+}
+
+/* ---------- Code ---------- */
+.theme-code-block {
+  border: 1px solid var(--vp-border);
+  box-shadow: none;
+}
+
+/* Tabs used for install snippets */
+.tabs {
+  gap: 0.25rem;
+}
+
+.tabs__item {
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Shared homepage building blocks ---------- */
+.vp-section {
+  padding: 6rem 0;
+}
+
+.vp-section--alt {
+  background: var(--vp-surface-2);
+  border-top: 1px solid var(--vp-border);
+  border-bottom: 1px solid var(--vp-border);
+}
+
+.vp-section-head {
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.vp-section-head h2 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.vp-section-head p {
+  color: var(--vp-muted);
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.vp-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary-lighter);
+}
+
+.vp-card {
+  background: var(--vp-surface);
+  border: 1px solid var(--vp-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.vp-card:hover {
+  border-color: var(--vp-border-strong);
+  box-shadow: 0 16px 32px -20px rgba(46, 16, 101, 0.35);
+}
+
+.vp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: var(--vp-icon-bg);
+  color: var(--ifm-color-primary-lighter);
+}
+
+.vp-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+@media (max-width: 996px) {
+  .vp-section {
+    padding: 4rem 0;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--vp-border);
+}
+
+.footer--light {
+  background: var(--vp-surface-2);
+}
+
+.footer__title {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vp-muted);
+}
+
+.footer__copyright {
+  font-size: 0.85rem;
+  color: var(--vp-muted);
+}
+
+/* ---------- Docs ---------- */
+.markdown h1:first-child {
+  letter-spacing: -0.02em;
+}
+
+.menu__link {
+  font-size: 0.93rem;
 }

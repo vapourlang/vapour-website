@@ -84,8 +84,8 @@ x = 2
 <TabItem value="r" label="R">
 
 ```r
-x = c("hello")
-x = c(2)
+x = "hello"
+x = 2
 ```
 
 </TabItem>
@@ -113,7 +113,7 @@ let john: userId = 1
 <TabItem value="r" label="R">
 
 ```r
-john = c(1)
+john = 1
 ```
 
 </TabItem>
@@ -164,9 +164,9 @@ type dataset: dataframe {
   name: char
 }
 
-let x = dataset(
+let x: dataset = dataset(
   id = 1..10,
-  name: "John"
+  name = "John"
 )
 ```
 
@@ -206,9 +206,9 @@ type thing: object {
   name: char
 }
 
-let x = thing(
+let x: thing = thing(
   id = 1..10,
-  name: "John"
+  name = "John"
 )
 ```
 
@@ -276,7 +276,7 @@ The `matrix` type creates a `matrix`, it expects a single type.
 ```vapour
 type mat: matrix { num }
 
-let x = mat(1..10)
+let x: mat = mat(1..10)
 ```
 
 </TabItem>
@@ -285,7 +285,7 @@ let x = mat(1..10)
 ```r
 x = structure(
   matrix(
-    1:10,
+    1:10
   ),
   class = c("mat", "matrix")
 )
@@ -304,7 +304,7 @@ The `factor` type creates a `factor`, it expects a single type.
 ```vapour
 type fct: factor { char }
 
-let x = fct(("a", "a", "b"))
+let x: fct = fct(("a", "a", "b"))
 ```
 
 </TabItem>
@@ -313,7 +313,7 @@ let x = fct(("a", "a", "b"))
 ```r
 x = structure(
   factor(
-    c("a", "a", "b"),
+    c("a", "a", "b")
   ),
   class = c("fct", "factor")
 )
@@ -326,13 +326,20 @@ x = structure(
 
 You can define lists of objects by preceding your type with `[]`.
 
+:::warning
+
+Known issue: the outer `people(...)` call is currently not transpiled
+to a `structure`, only the inner objects are.
+
+:::
+
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
 type person: object {
   name: char,
-  age: in
+  age: int
 }
 
 type people: []person
@@ -349,10 +356,10 @@ let group: people = people(
 ```r
 group = structure(
   list(
-    structure(list(name="John"), class = c("person","list")), 
-    structure(list(name="Jane"), class = c("person","list"))
-  ), 
-  class = c("people","list")
+    structure(list(name = "John", age = 36), class = c("person", "list")),
+    structure(list(name = "Jane", age = 35), class = c("person", "list"))
+  ),
+  class = c("people", "list")
 )
 ```
 

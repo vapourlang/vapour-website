@@ -16,7 +16,7 @@ func fibonacci(n: int): int {
   let sequence: int = ()
   
   for(let i:int in 1..n) {
-    sequence <- c(sequence, a)
+    sequence = c(sequence, a)
     let next_num: int = a + b 
     a = b
     b = next_num
@@ -28,7 +28,6 @@ func fibonacci(n: int): int {
 
 - We declare the function with the `func` keyword.
 - We give parameter `n` the `int` type (integer)
-- We indicate that the function returns a vector of integers.
 - We indicate that the function returns a vector of integers.
 - We declare `sequence` as an empty vector with `()`
 - We range over with `..` where in R we do it with `:`
@@ -58,16 +57,17 @@ vapour -infile=script.vp -run-only
 ```
 
 ```bash
-[HINT]	file vapour.vp, line 6, character 24: `n` might be missing
-[INFO]	file vapour.vp, line 6, character 10: `i` is never used
+[WARN]	script.vp:5:23 `n` might be missing
+✓ files successfully transpiled!
+ [1]  0  1  1  2  3  5  8 13 21 34
 ```
 
-Running the command display an `INFO` and a `HINT`, indeed the `i`
-variable declared in the `for` loop is never used but importantly
-the `n` variable (the function variable) might be missing since it
+Running the command prints the sequence, along with a `WARN`:
+the `n` variable (the function argument) might be missing since it
 has no default value.
 
-Running the code below will fail because `n` is missing.
+Vapour only warns about this, but running the code below will fail in R
+because `n` is missing.
 
 ```vapour
 fibonacci()
@@ -86,7 +86,7 @@ func fibonacci(n: int = 5): int {
   let sequence: int = ()
   
   for(let i:int in 1..n) {
-    sequence <- c(sequence, a)
+    sequence = c(sequence, a)
     let next_num: int = a + b 
     a = b
     b = next_num
@@ -108,7 +108,7 @@ func fibonacci(n: int): int {
   let sequence: int = ()
   
   for(let i:int in 1..n) {
-    sequence <- c(sequence, a)
+    sequence = c(sequence, a)
     let next_num: int = a + b 
     a = b
     b = next_num

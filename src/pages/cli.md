@@ -14,10 +14,8 @@ You can get help with `vapour -h`
 Usage of vapour:
   -check-only
     	Run type checker
-  -devtools
-        Run {devtools} commands after transpilation, e.g.: -devtools=document,check
-  -help
-    	Get help on commands
+  -devtools document
+    	Run {devtools} functions after transpilation, accepts document, `check`, `install`, separate by comma (e.g.: `document,check`)
   -indir string
     	Directory of vapour files to process
   -infile string
@@ -27,7 +25,7 @@ Usage of vapour:
   -outdir dir
     	Directory where to place transpiled files from dir (defaults to R) (default "R")
   -outfile infile
-    	Name of R file to where to place transpiled infile. (defaults to vapour.R) (default "vapour.R")
+    	Name of R file to where to palce transpiled infile. (defaults to vapour.R) (default "vapour.R")
   -port string
     	Port on which to run the language server protocol, only used if -tcp flag is passed (defaults to 3000) (default "3000")
   -repl
@@ -47,27 +45,38 @@ Usage of vapour:
 ### Transpile Directory
 
 The example command below will transpile all `.vp` files from the `vp`
-directory (`indir` flag), and place the resulting R code in the `R`
-directory (`ourdir` flag which defaults to R)
+directory (`indir` flag, read recursively in alphabetical order), and
+place the resulting R code in the `R` directory (`outdir` flag which defaults to `R`).
 
 ```bash
 vapour -indir=vp -outdir=R
 ```
 
+All files are combined into a single R file, `R/vapour.R` by default,
+change its name with the `-outfile` flag.
+
+When the output directory is `R` (i.e.: you are building an R package),
+Vapour also writes the types declared in your code to `inst/types.vp`,
+change this path with the `-types` flag.
+
 ### Transpile File
 
 Transpiles the `script.vp` to R creating the `script.R` file
+(`-outfile` defaults to `vapour.R`).
 
 ```bash
 vapour -infile=script.vp -outfile=script.R
 ```
+
+The `-outdir` flag is ignored when transpiling a single file,
+pass the full path to `-outfile` instead.
 
 ## Misc
 
 ### Check
 
 You can use any of the commands above but add the `-check-only` flag
-to---not transpile the file---and instead just run the type checker.
+to&mdash;not transpile the file&mdash;and instead just run the type checker.
 
 ```bash
 vapour -indir=vp -check-only
@@ -105,8 +114,8 @@ vapour -lsp -tcp -port=3000
 ## Devtools
 
 There is a `devtools` argument for convenience, you can pass it
-a comma separated list of devtools function to run if the transpilation
-is successful.
+a comma separated list of devtools functions (`document`, `check`, `install`)
+to run if the transpilation is successful.
 
 ```bash
 vapour -infile=script.vp -devtools=document,check

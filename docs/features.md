@@ -34,7 +34,7 @@ that variables are only declared once.
 let x: int = 1
 
 # will fail, x is already declared
-let x: char = 2
+let x: char = "a"
 
 func foo(): null {
   print("hello")
@@ -50,21 +50,22 @@ type userid: int
 # will fail, type userid is already defined
 type userid: num
 
-let x: userid = 1.1
+let id: userid = 1.1
 # will fail, cannot use access operator on num
-x$inaccessible = 1
+id$inaccessible = 1
 
 type person: struct {
+  int,
   name: char
 }
 
-let p: person = person()
+let p: person = person(1, name = "John")
 
 # will fail, no x attribute on person
 print(p$x)
 
 # will fail, name is of wrong type
-p$x = 2
+p$name = 2
 ```
 
 ## Constants
@@ -102,18 +103,17 @@ dplyr::some_function()
 
 ## Variables & types used
 
-Vapour will check that you use all the variables and types you declare.
+Vapour will check that you use the variables you declare within functions.
 
 ```vapour
-let x: int = 1
+func foo(): int {
+  let x: int = 1
 
-let total: int = x + 2
+  # will warn that y is never used
+  let y: int = 1
 
-# will warn that y is never used
-let y: int = 1
-
-# will warn that userid is never used
-type userid: int
+  return x + 2
+}
 ```
 
 ## Missing check
@@ -127,7 +127,7 @@ func add(x: int): int {
 }
 
 # no warning
-func add(x: int): int {
+func add_safe(x: int): int {
   stopifnot(!missing(x))
   return x + 1
 }
@@ -189,6 +189,7 @@ my_method.default <- function(x, ...) {
 
 You can customise how matrices are created with `@matrix`,
 this is making the type very strict.
+It accepts `nrow`, `ncol`, and `byrow`.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
@@ -221,13 +222,21 @@ structure(
 
 You can customise how factors are created with `@factor`,
 this is making the type very strict.
+It accepts `levels`, `labels`, `exclude`, `ordered`, and `nmax`.
+
+:::warning
+
+Arguments that are vectors or calls, e.g.: `levels = ("a", "b")`,
+currently fail to parse.
+
+:::
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-@factor(levels = ("a", "b"))
-type fct: matrix { char }
+@factor(ordered = true)
+type fct: factor { char }
 
 fct(("a", "b", "a"))
 ```
@@ -238,10 +247,10 @@ fct(("a", "b", "a"))
 ```r
 structure(
   factor(
-    c("a", "b", "a")
-    levels = c("a", "b")
+    c("a", "b", "a"),
+    ordered = TRUE
   ),
-  class = c("fct", "matrix")
+  class = c("fct", "factor")
 )
 ```
 

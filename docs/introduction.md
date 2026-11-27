@@ -8,9 +8,9 @@ maintainable, and robust.
 
 If you were to add up all the time spent writing code, glancing, 
 reading, and parsing code to
-fix bugs or refactor, you will notice that 
-the amount of time spent writing the code s in
-fact almost significant. 
+fix bugs or refactor, you would notice that 
+the amount of time spent writing the code is in
+fact almost insignificant. 
 
 > Vapour makes you write more code so you
 can read it faster, easily find bugs, actually enjoy refactoring code,

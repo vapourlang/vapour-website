@@ -91,7 +91,7 @@ func addOne(x: int): int {
 <TabItem value="r" label="R">
 
 ```r
-printIt <- function(x) {
+addOne <- function(x) {
   return(x + 1)
 }
 ```
@@ -128,7 +128,7 @@ addOne <- function(x) {
   })())
 
   print("first")
-  return x + 1
+  return(x + 1)
 }
 ```
 

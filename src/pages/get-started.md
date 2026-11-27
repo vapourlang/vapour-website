@@ -7,7 +7,7 @@ Get Started with Vapour, it's easy as pie!
 First, [install](/install) the language, it's available for:
 
 - Linux
-- Mac
+- macOS
 - Windows
 
 Grab the latest release from [here](/install).
@@ -27,9 +27,9 @@ The plugins will provide syntax highlighting as well as the LSP.
 With the language installed and your editor set up, you are ready to go!
 
 Vapour's syntax is somewhat different from that of R, you can see all the 
-way in which it differs [here](/docs/syntax).
+ways in which it differs [here](/docs/syntax).
 
-Vapour's extension is `.vp`, create your first script.
+Vapour's extension is `.vp`, create your first script, `script.vp`.
 
 ```vapour
 func hello(what: char): char {
@@ -42,11 +42,12 @@ hello("Vapour")
 With your first script written you are ready to run the Vapour code.
 
 ```bash
-vapour -infile=script.vp --run-only
+vapour -infile=script.vp -run-only
 ```
 
 If you are happy with your code and wish to generate the corresponding R
-code rerun the above command, omitting the `-run-only` flag.
+code rerun the above command, omitting the `-run-only` flag
+(this creates `vapour.R`, use `-outfile` to change the name).
 
 ```bash
 vapour -infile=script.vp

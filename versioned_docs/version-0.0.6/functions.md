@@ -45,8 +45,8 @@ is very similar to R.
 ## Return
 
 In Vapour `return` is a keyword rather than a function and is
-mandatory.
-Inplicitely returning the last the last line is confusing.
+mandatory (except in functions that return `null`).
+Implicitly returning the last line is confusing.
 
 Take for instance the function below, it's very hard for anyone
 to guess what it actually returns.
@@ -125,7 +125,7 @@ func add(x: char): null {
 
 ```r
 add = function(x) {
-  return(x)
+  print(x)
 }
 ```
 
@@ -160,19 +160,23 @@ lapply(1:10, function(x) {
 
 ## Methods
 
-You can define methods on your custom types.
+You can define methods on your custom types: place the type the method
+applies to in parentheses before the name of the function.
+This transpiles to an S3 method, `name.class`.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-type car struct {
+type car: struct {
   int,
   name: char
 }
 
-func (c: char) print(name: char): car {
-  c$name = 1
+func (c: car) rename(name: char): car {
+  stopifnot(!missing(name))
+  c$name = name
+  return c
 }
 ```
 
@@ -180,13 +184,19 @@ func (c: char) print(name: char): car {
 <TabItem value="r" label="R">
 
 ```r
-add = function(x) {
-  return(x)
+rename.car = function(c, name) {
+  stopifnot(!missing(name))
+  c$name = name
+  return(c)
 }
 ```
 
 </TabItem>
 </Tabs>
+
+By default the class of an object is the name of its type,
+followed by the underlying R type, e.g.: `c("car")` for a `struct`,
+`c("user", "list")` for an `object`.
 
 ### Class Decorator
 
@@ -255,7 +265,7 @@ set_id <- function(u, id) {
 
 set_id.user <- function(u, id) {
   u$id = id
-  return(user)
+  return(u)
 }
 ```
 

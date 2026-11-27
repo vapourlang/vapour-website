@@ -1,0 +1,54 @@
+.window {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1b102a;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 24px 48px -16px rgba(46, 16, 101, 0.45);
+  text-align: left;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: #211533;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.title {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  color: rgba(248, 248, 242, 0.55);
+}
+
+.pre {
+  margin: 0;
+  border-radius: 0;
+  padding: 1rem 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.ln {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-right: 1.1rem;
+  text-align: right;
+  opacity: 0.35;
+  user-select: none;
+}

@@ -13,7 +13,7 @@ preceded by a colon `:`
 :::
 
 We can thus define a type for a function signature below:
-it expects an `int` as argument and must return an `int`
+it expects two `int` arguments and must return an `int`
 
 ```vapour
 type math: func(int, int) int
@@ -45,12 +45,12 @@ vectorise_math(1, 2, (x: int, y: int): int => {
 
 This ensures that we catch instances where we pass
 functions that do not have the right signature,
-as shown below where the callback returns a `num`
-instead of an `int`.
+as shown below where the callback only accepts one argument
+instead of two.
 
 ```vapour
 # will fail, callback is of the wrong signature.
-vectorise_math(1, 2, (x: int): num => {
-  return x / 2
+vectorise_math(1, 2, (x: int): int => {
+  return x * 2
 })
 ```

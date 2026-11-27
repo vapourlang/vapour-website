@@ -54,7 +54,7 @@ If you have go installed you can install it directly from Github.
 
 Requirements:
 
-- Go >= 1.21.0
+- Go >= 1.22.0
 - Your `GOPATH` added to your `PATH`
 
 For more information see [Go installation page](https://go.dev/doc/install).
@@ -73,7 +73,7 @@ Prebuilt binaries.
 <TabItem value="linux" label="Linux">
 
 See the [latest release](https://github.com/vapourlang/vapour/releases/latest) for 
-`.deb`, `.rpm`, `.apk`, `.ipk`, and Archlinux packages.
+`.deb`, `.rpm`, `.apk`, Termux (`.deb`), and Archlinux packages.
 
 - [x86](https://github.com/vapourlang/vapour/releases/latest/download/vapour_Linux_x86_64.tar.gz)
 - [arm64](https://github.com/vapourlang/vapour/releases/latest/download/vapour_Linux_arm64.tar.gz)
@@ -82,7 +82,7 @@ See the [latest release](https://github.com/vapourlang/vapour/releases/latest) f
 2. Add `vapour` to your `PATH`
 
 </TabItem>
-<TabItem value="mac" label="Mac Os">
+<TabItem value="mac" label="macOS">
 
 - [x86](https://github.com/vapourlang/vapour/releases/latest/download/vapour_Darwin_x86_64.tar.gz)
 - [arm64](https://github.com/vapourlang/vapour/releases/latest/download/vapour_Darwin_arm64.tar.gz)
@@ -97,7 +97,8 @@ See the [latest release](https://github.com/vapourlang/vapour/releases/latest) f
 - [x86](https://github.com/vapourlang/vapour/releases/latest/download/vapour_Windows_x86_64.zip)
 - [arm64](https://github.com/vapourlang/vapour/releases/latest/download/vapour_Windows_arm64.zip)
 
-Unzip and install the `.exe`
+1. Unzip
+2. Add the folder containing `vapour.exe` to your `PATH`
 
 </TabItem>
 </Tabs>

@@ -95,13 +95,13 @@ func (x: user) set_name(name: char, ...: any): user {
 <TabItem value="r" label="R">
 
 ```r
-set_name <- function(x, id, ...) {
+set_name <- function(x, name, ...) {
   UseMethod("set_name")
 }
 
-set_name.user <- function(x, id, ...) {
-  stopifnot(!missing(id))
-  x$id <- id
+set_name.user <- function(x, name, ...) {
+  stopifnot(!missing(name))
+  x$name <- name
   return(x)
 }
 ```

@@ -2,51 +2,31 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import Contribute from '@site/src/components/Contribute';
+import Heading from '@theme/Heading';
+import Why from '@site/src/components/Why';
+import Steps from '@site/src/components/Steps';
 import Roadmap from '@site/src/components/Roadmap';
-import '@site/src/vapour.js'
-import { Highlight, themes} from "prism-react-renderer"
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import Why from '../components/Why';
+import Contribute from '@site/src/components/Contribute';
+import Install from '@site/src/components/Install';
+import CodeWindow from '@site/src/components/CodeWindow';
 
 import styles from './index.module.css';
-import Intro from '../components/Intro';
-import Install from '../components/Install';
-import { vapour } from '../theme';
-import AsciinemaWidget from '../components/Cast';
 
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
-  return (
-    <header className={clsx('hero hero--secondary', styles.heroBanner)}>
-      <div className="container">
-        <img src="/img/vapour.png"/>
-        <p className={clsx("hero__title", styles.tagline)}>{siteConfig.tagline}</p>
-        <Install />
-        <div className={styles.buttons}>
-          <Link
-            className={clsx("button button--primary button--lg", styles.white)}
-            to="/get-started">
-            Get Started
-          </Link>
-        </div>
-      </div>                
-    </header>               
-  );                       
-}                           
-                            
-const lineNumberStyle = {
-  display: "inline-block",
-  minWidth: "1.5rem",
-  marginRight: "1.25rem",
-  textAlign: "right",
-  opacity: 0.5,
-  userSelect: "none",
-};
+const heroCode = `type person: object {
+  age: int,
+  name: char
+}
 
-function ExampleCode() {   
-  const code = `type person: object {
+func create(name: char): person {
+  return person(name = name)
+}
+
+let john: person = create("John")
+
+# error: left expects int, right returns char
+john$age = "thirty-six"`;
+
+const vapourCode = `type person: object {
   age: int,
   name: char
 }
@@ -69,9 +49,9 @@ func (p: person) set_age(age: int, ...: any): person {
 }
 
 let john: person = create("John") |>
-  set_age(36)`
+  set_age(36)`;
 
-  const coder = `create <- function(name) {
+const rCode = `create <- function(name) {
   return(structure(
     list(
       name = name
@@ -94,61 +74,79 @@ set_age.person <- function(p, age, ...) {
 }
 
 john <- create("John") |>
-  set_age(36)`
+  set_age(36)`;
 
+function Hero() {
+  const { siteConfig } = useDocusaurusContext();
   return (
-  <section className="container" style={{marginTop: "0rem"}}>
-    <Tabs>
-      <TabItem value="vp" label="Vapour">
-        <Highlight code={code} language="vapour" theme={vapour}>
-         {({ style, tokens, getLineProps, getTokenProps }) => (
-          <pre style={style}>
-            {tokens.map((line, i) => (
-              <div key={i} {...getLineProps({ line })}>
-                <span style={lineNumberStyle}>{i + 1}</span>
-                {line.map((token, key) => (
-                  <span key={key} {...getTokenProps({ token })} />
-                ))}
-              </div>
-            ))}
-          </pre>
-        )}
-        </Highlight>
-      </TabItem>
-      <TabItem value="r" label="R">
-        <Highlight code={coder} language="r" theme={vapour}>
-         {({ style, tokens, getLineProps, getTokenProps }) => (
-          <pre style={style}>
-            {tokens.map((line, i) => (
-              <div key={i} {...getLineProps({ line })}>
-                <span style={lineNumberStyle}>{i + 1}</span>
-                {line.map((token, key) => (
-                  <span key={key} {...getTokenProps({ token })} />
-                ))}
-              </div>
-            ))}
-          </pre>
-        )}
-        </Highlight>
-      </TabItem>
-    </Tabs>
-  </section>
+    <header className={styles.hero}>
+      <div className={clsx('container', styles.heroGrid)}>
+        <div className={styles.heroCopy}>
+          <Link to="/changelog" className={styles.badge}>
+            <span className={styles.badgeDot} /> Early alpha &middot; see what's new
+          </Link>
+          <img className={styles.logo} src="/img/vapour.png" alt="Vapour" />
+          <Heading as="h1" className={styles.title}>
+            A {siteConfig.tagline.charAt(0).toLowerCase() + siteConfig.tagline.slice(1)}
+          </Heading>
+          <p className={styles.lead}>
+            Vapour makes R developers <strong>more confident</strong> in their
+            programs: types, static checks and a cleaner syntax, compiled to
+            plain R you can ship anywhere.
+          </p>
+          <div className={styles.ctas}>
+            <Link className="button button--primary button--lg" to="/get-started">
+              Get started
+            </Link>
+            <Link className={clsx('button button--lg', styles.ghost)} to="/docs/introduction">
+              Read the docs
+            </Link>
+          </div>
+          <div className={styles.install}>
+            <Install />
+          </div>
+        </div>
+        <div className={styles.heroCode}>
+          <CodeWindow title="person.vp" code={heroCode} />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Compare() {
+  return (
+    <section className="vp-section">
+      <div className="container">
+        <div className="vp-section-head">
+          <span className="vp-eyebrow">Transpilation</span>
+          <Heading as="h2">Write Vapour, ship R</Heading>
+          <p>
+            Every Vapour file compiles down to plain R. No runtime, no
+            dependency: your users only ever see R.
+          </p>
+        </div>
+        <div className={styles.compare}>
+          <CodeWindow title="person.vp" code={vapourCode} />
+          <div className={styles.arrow} aria-hidden="true">→</div>
+          <CodeWindow title="person.R" code={rCode} language="r" />
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout
-      title={`${siteConfig.title}`}
-      description="Write more robust R code">
-      <HomepageHeader />
+    <Layout title={siteConfig.title} description="Write more robust R code">
+      <Hero />
       <main>
-        <Intro />
         <Why />
-        <ExampleCode></ExampleCode>
-        <Contribute />
+        <Compare />
+        <Steps />
         <Roadmap />
+        <Contribute />
       </main>
     </Layout>
   );

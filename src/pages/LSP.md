@@ -1,7 +1,8 @@
 # Editor
 
 The language server protocol can be launched with `vapour -lsp`.
-Note that the LSP only runs on save (live diagnostics are obnoxious).
+By default it checks your code when a file is opened, saved, closed,
+and as you type (once you pause), see [customise](#customise) to change this.
 
 :::info
 
@@ -43,11 +44,11 @@ to get syntax highlighting as well as LSP diagnostics.
 You can customise the LSP by creating a `.vapour` file in your
 home directory (`~`).
 
-```js
+```json
 {
   "lsp": {
       "when": ["open", "save", "close", "change"],
-      "severity": ["fatal", "warn", "hint, "info"]
+      "severity": ["fatal", "warn", "info", "hint"]
     }
 }
 ```
@@ -70,9 +71,21 @@ you as you write code.
 Customise what errors are displayed:
 
 - `fatal`: fatal errors that result in the code not being transpiled to R
-- `warn`: severe warnings that result in the code not being transpiled to R
+- `warn`: warnings, potential problems in the code (these do not prevent transpilation)
 - `hint`: hints to improve code
 - `info`: informational messages
 
 Remove a severity to not have messages of that severity shown in your editor
 (not recommended).
+
+### Editor settings
+
+Editors can also pass these settings to the LSP as `initializationOptions`,
+these take precedence over the `.vapour` file.
+
+```json
+{
+  "when": ["open", "save"],
+  "severity": ["fatal", "warn"]
+}
+```
