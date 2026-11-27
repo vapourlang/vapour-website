@@ -18,10 +18,15 @@ __Vectors:__
 - `date` - date 
 - `posixct` - Posixct
 - `posixlt` - Posixlt
+- `complex` - complex
+- `raw` - raw
 - `any` - any
 - `null` - NULL
 
 __Objects:__
+
+These are used to [declare custom types](#objects), they cannot be used
+directly as the type of a variable, e.g.: `let x: list` is invalid.
 
 - `dataframe` - data.frame
 - `matrix` - matrix
@@ -29,8 +34,11 @@ __Objects:__
 - `struct` - structure
 - `object` - named list 
 - `factor` - factor
-- `func` - function
 - `environment` - environment
+
+__Functions:__
+
+- `func` - function signature, see [callbacks](/docs/example-callbacks)
 
 :::info
 
@@ -90,6 +98,38 @@ x = 2
 
 </TabItem>
 </Tabs>
+
+## Null
+
+Vapour checks for `NULL`: a variable or function can only
+be (or return) `NULL` if its type says so.
+
+```vapour
+# will fail, x cannot be NULL
+let x: char = NULL
+
+func lookup(x: int): int | null {
+  stopifnot(!missing(x))
+
+  if(x > 1) {
+    return x
+  }
+
+  return NULL
+}
+
+# will fail, lookup may return NULL
+let y: int = lookup(2)
+
+# this works
+let z: int | null = lookup(2)
+```
+
+:::info
+
+`NA` is a value, not a type, Vapour does not check for `NA`s.
+
+:::
 
 ## Custom types
 
@@ -321,6 +361,44 @@ x = structure(
 
 </TabItem>
 </Tabs>
+
+#### Environment
+
+The `environment` type creates an `environment`, with typed attributes.
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+type counter: environment {
+  count: int
+}
+
+let c: counter = counter(count = 0)
+
+c$count = c$count + 1
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+c = structure(
+  list2env(
+    list(count = 0),
+    envir = new.env()
+  ),
+  class = c("counter", "environment")
+)
+
+c$count = c$count + 1
+```
+
+</TabItem>
+</Tabs>
+
+See the [`@environment` decorator](/docs/features#environment) to customise
+how the environment is created.
 
 #### Implied lists
 

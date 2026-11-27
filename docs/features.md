@@ -10,7 +10,8 @@ import TabItem from '@theme/TabItem';
 ## Type checking
 
 Vapour checks for types (where it can), ensuring that your code is consistent
-and that you do not get caught by `NA`s, or `NULL`s, etc.
+and that you do not get caught by unexpected `NULL`s
+(see [null](/docs/types#null)), etc.
 
 ```vapour
 let x: int = 1
@@ -66,6 +67,15 @@ print(p$x)
 
 # will fail, name is of wrong type
 p$name = 2
+```
+
+Functions cannot be named after a function from base R either.
+
+```vapour
+# will fail, paste is a base R function
+func paste(x: char): char {
+  return x
+}
 ```
 
 ## Constants
@@ -257,3 +267,41 @@ structure(
 </TabItem>
 </Tabs>
 
+### Environment
+
+You can customise how environments are created with `@environment`,
+it accepts `hash`, `parent`, and `size` (see `?new.env`).
+
+:::warning
+
+Arguments that are calls, e.g.: `parent = emptyenv()`, currently fail to parse.
+
+:::
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+@environment(hash = true, size = 10)
+type counter: environment {
+  count: int
+}
+
+counter(count = 0)
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+structure(
+  list2env(
+    list(count = 0),
+    envir = new.env(hash = TRUE, size = 10)
+  ),
+  class = c("counter", "environment")
+)
+```
+
+</TabItem>
+</Tabs>

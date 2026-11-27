@@ -15,7 +15,7 @@ const items = [
     text: (
       <>
         Types aren't just for compilers, they help you too. Stop getting
-        caught out by <code>NA</code> and <code>NULL</code>.
+        caught out by unexpected <code>NULL</code>s.
       </>
     ),
     code: `let x: char = "hello, world"

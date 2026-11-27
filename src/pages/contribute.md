@@ -6,6 +6,31 @@ not easy but certainly welcome, thank you for even considering it!
 This document only meant to guide anyone who would want to contribute,
 it gives an overview of how the project is structured.
 
+## Development
+
+You will need [Go](https://go.dev/doc/install) (>= 1.22) and
+[R](https://www.r-project.org/) installed.
+
+```bash
+git clone https://github.com/vapourlang/vapour.git
+cd vapour
+
+# build the binary
+go build .
+
+# run the tests
+go test ./...
+```
+
+Some tests call R, and some expect specific R packages to be installed,
+so they may fail on your machine for reasons unrelated to your changes.
+
+You can then try your changes on a Vapour file.
+
+```bash
+./vapour -infile=script.vp -run-only
+```
+
 ## Internals
 
 This is just briefly going over the internals as it may help you contribute.

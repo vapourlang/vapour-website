@@ -74,6 +74,76 @@ for(i in 1:10) {
 </TabItem>
 </Tabs>
 
+## Conditions
+
+`if`, `else if`, and `else` work as they do in R.
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+let x: int = 2
+
+if(x == 1) {
+  print("one")
+} else if(x == 2) {
+  print("two")
+} else {
+  print("other")
+}
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+x = 2
+
+if(x == 1) {
+  print("one")
+} else if(x == 2) {
+  print("two")
+} else {
+  print("other")
+}
+```
+
+</TabItem>
+</Tabs>
+
+## While loop
+
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+let i: int = 0
+
+while(i < 3) {
+  i += 1
+}
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+i = 0
+
+while(i < 3) {
+  i = i + 1
+}
+```
+
+</TabItem>
+</Tabs>
+
+:::warning
+
+`break`, `next`, and `repeat` are not yet supported.
+
+:::
+
 ## Return
 
 In Vapour `return` is a keyword, not a function.
@@ -250,6 +320,7 @@ Vapour supports addition (`+=`) and substitution assignments (`-=`).
 ```vapour
 let x: int = 40
 x += 2
+x -= 1
 ```
 
 </TabItem>
@@ -258,7 +329,25 @@ x += 2
 ```r
 x = 40
 x = x + 2
+x = x - 1
 ```
 
 </TabItem>
 </Tabs>
+
+## Missing values
+
+R's missing and special values are available as they are in R:
+`NA`, `NA_integer_`, `NA_real_`, `NA_character_`, `NA_complex_`, `NaN`, and `Inf`.
+
+```vapour
+let x: int = NA_integer_
+let y: num = Inf
+```
+
+:::info
+
+`NA` is a value, not a type, it is accepted by any vector type.
+Vapour does not check for `NA`s, see [types](/docs/types#null) for `NULL`.
+
+:::
