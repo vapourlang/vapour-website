@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- `break`, `next`, and `repeat`
+- Complex literals, e.g.: `1i`, and fix lexing of `1L`, `0x10`, and `2.5e2`
+- Fix ranges starting with a variable, e.g.: `n..10`
+- Check nested attributes, e.g.: `a$b$c`
+- Check the type of `for` loop variables against the elements
+- Check the return type of callbacks
+- `%in%` returns a logical, the result of other infix operators is not checked
+- Defining the same method twice on a type is an error
+- Fix decorator arguments that are vectors or calls, e.g.: `@factor(levels = ("a", "b"))`
+- Fix list types (`[]`): transpiled to a `structure` and can be iterated
+- Diagnostics show 1-based line and column numbers
+- REPL: exit on `Ctrl+D`, support code that prints nothing or spans multiple lines
 - LSP: fix diagnostics not being sent, and severity filtering
 - Warnings no longer prevent transpilation, only errors do
 - Fix lexer bugs, e.g.: uncaught `{`

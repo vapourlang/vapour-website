@@ -138,11 +138,51 @@ while(i < 3) {
 </TabItem>
 </Tabs>
 
-:::warning
+## Repeat, break, and next
 
-`break`, `next`, and `repeat` are not yet supported.
+`repeat` loops until `break`, `next` skips to the next iteration,
+both work in any loop.
 
-:::
+<Tabs>
+<TabItem value="vp" label="Vapour">
+
+```vapour
+let count: int = 0
+
+repeat {
+  count += 1
+
+  if(count == 2) {
+    next
+  }
+
+  if(count >= 5) {
+    break
+  }
+}
+```
+
+</TabItem>
+<TabItem value="r" label="R">
+
+```r
+count = 0
+
+repeat {
+  count = count + 1
+
+  if(count == 2) {
+    next
+  }
+
+  if(count >= 5) {
+    break
+  }
+}
+```
+
+</TabItem>
+</Tabs>
 
 ## Strings
 

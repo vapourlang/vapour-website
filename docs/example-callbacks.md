@@ -44,13 +44,14 @@ vectorise_math(1, 2, (x: int, y: int): int => {
 ```
 
 This ensures that we catch instances where we pass
-functions that do not have the right signature,
-as shown below where the callback only accepts one argument
-instead of two.
+functions that do not have the right signature:
+the wrong number of arguments, the wrong types,
+or the wrong return type, as shown below where the callback
+returns a `char` instead of an `int`.
 
 ```vapour
 # will fail, callback is of the wrong signature.
-vectorise_math(1, 2, (x: int): int => {
-  return x * 2
+vectorise_math(1, 2, (x: int, y: int): char => {
+  return "hello"
 })
 ```

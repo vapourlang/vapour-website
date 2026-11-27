@@ -15,15 +15,9 @@ In the terminal, diagnostics are printed as:
 e.g.:
 
 ```bash
-[WARN]	script.vp:4:23 `n` might be missing
+[WARN]	script.vp:6:23 `n` might be missing
 ✓ files successfully transpiled!
 ```
-
-:::info
-
-Line numbers currently start at `0` in the terminal output.
-
-:::
 
 ## Severities
 
@@ -55,7 +49,9 @@ __Declarations__
 
 __Types__
 
-- assigning a value of the wrong type
+- assigning a value of the wrong type, including through nested attributes, e.g.: `a$b$c`
+- loop variable whose type does not match the elements
+- non-numeric value in a range, e.g.: `"a"..3`
 - returning a value of the wrong type, or not returning (except `null` functions)
 - vectors mixing types, e.g.: `(1, "a")`
 - using `$` on a vector type
@@ -67,8 +63,9 @@ __Functions & methods__
 - argument of the wrong type
 - unknown named argument, or too many arguments
 - duplicated parameter
-- callback that does not match its signature
 - method on `any` outside of `@generic` and `@default`
+- callback with the wrong number or types of arguments, or the wrong return type
+- the same method is defined twice on a type
 
 __Objects__
 
@@ -86,7 +83,6 @@ __Objects__
 
 - variable or type is never used
 - comparison between types that are not comparable, e.g.: `"a" > 1`
-- the same method is defined twice on a type
 
 ## Hints
 

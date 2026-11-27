@@ -57,7 +57,7 @@ vapour -infile=script.vp -run-only
 ```
 
 ```bash
-[WARN]	script.vp:5:23 `n` might be missing
+[WARN]	script.vp:6:23 `n` might be missing
 ✓ files successfully transpiled!
  [1]  0  1  1  2  3  5  8 13 21 34
 ```

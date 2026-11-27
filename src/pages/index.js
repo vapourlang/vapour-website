@@ -12,27 +12,27 @@ import CodeWindow from '@site/src/components/CodeWindow';
 
 import styles from './index.module.css';
 
-const heroCode = `type person: object {
+const heroCode = `type user: object {
   age: int,
   name: char
 }
 
-func create(name: char): person {
-  return person(name = name)
+func create(name: char): user {
+  return user(name = name)
 }
 
-let john: person = create("John")
+let john: user = create("John")
 
 # error: left expects int, right returns char
 john$age = "thirty-six"`;
 
-const vapourCode = `type person: object {
+const vapourCode = `type user: object {
   age: int,
   name: char
 }
 
-func create(name: char): person {
-  return person(name = name)
+func create(name: char): user {
+  return user(name = name)
 }
 
 @generic
@@ -43,12 +43,12 @@ func (p: any) set_age(age: int, ...: any): null {
   stop("not implemented")
 }
 
-func (p: person) set_age(age: int, ...: any): person {
+func (p: user) set_age(age: int, ...: any): user {
   p$age = age
   return p
 }
 
-let john: person = create("John") |>
+let john: user = create("John") |>
   set_age(36)`;
 
 const rCode = `create <- function(name) {
@@ -56,7 +56,7 @@ const rCode = `create <- function(name) {
     list(
       name = name
     ),
-    class = c("person", "list")
+    class = c("user", "list")
   ))
 }
 
@@ -68,7 +68,7 @@ set_age.default <- function(p, age, ...) {
   stop("not implemented")
 }
 
-set_age.person <- function(p, age, ...) {
+set_age.user <- function(p, age, ...) {
   p$age <- age
   return(p)
 }
@@ -107,7 +107,7 @@ function Hero() {
           </div>
         </div>
         <div className={styles.heroCode}>
-          <CodeWindow title="person.vp" code={heroCode} />
+          <CodeWindow title="user.vp" code={heroCode} />
         </div>
       </div>
     </header>
@@ -127,9 +127,9 @@ function Compare() {
           </p>
         </div>
         <div className={styles.compare}>
-          <CodeWindow title="person.vp" code={vapourCode} />
+          <CodeWindow title="user.vp" code={vapourCode} />
           <div className={styles.arrow} aria-hidden="true">→</div>
-          <CodeWindow title="person.R" code={rCode} language="r" />
+          <CodeWindow title="user.R" code={rCode} language="r" />
         </div>
       </div>
     </section>

@@ -55,14 +55,14 @@ let id: userid = 1.1
 # will fail, cannot use access operator on num
 id$inaccessible = 1
 
-type person: struct {
+type user: struct {
   int,
   name: char
 }
 
-let p: person = person(1, name = "John")
+let p: user = user(1, name = "John")
 
-# will fail, no x attribute on person
+# will fail, no x attribute on user
 print(p$x)
 
 # will fail, name is of wrong type
@@ -149,12 +149,12 @@ func reset(): null {
 Vapour checks that what you loop over can be iterated.
 
 ```vapour
-type person: struct {
+type user: struct {
   char,
   name: char
 }
 
-let p: person = person("a", name = "John")
+let p: user = user("a", name = "John")
 
 # will fail, a struct cannot be iterated
 for(let x: char in p) {
@@ -275,18 +275,11 @@ You can customise how factors are created with `@factor`,
 this is making the type very strict.
 It accepts `levels`, `labels`, `exclude`, `ordered`, and `nmax`.
 
-:::warning
-
-Arguments that are vectors or calls, e.g.: `levels = ("a", "b")`,
-currently fail to parse.
-
-:::
-
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-@factor(ordered = true)
+@factor(levels = ("a", "b"), ordered = true)
 type fct: factor { char }
 
 fct(("a", "b", "a"))
@@ -299,6 +292,7 @@ fct(("a", "b", "a"))
 structure(
   factor(
     c("a", "b", "a"),
+    levels = c("a", "b"),
     ordered = TRUE
   ),
   class = c("fct", "factor")
@@ -312,12 +306,6 @@ structure(
 
 You can customise how environments are created with `@environment`,
 it accepts `hash`, `parent`, and `size` (see `?new.env`).
-
-:::warning
-
-Arguments that are calls, e.g.: `parent = emptyenv()`, currently fail to parse.
-
-:::
 
 <Tabs>
 <TabItem value="vp" label="Vapour">

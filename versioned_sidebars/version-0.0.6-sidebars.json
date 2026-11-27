@@ -12,7 +12,8 @@
         "functions",
         "packages",
         "io",
-        "diagnostics"
+        "diagnostics",
+        "reference"
       ]
     },
     {

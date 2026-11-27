@@ -278,13 +278,13 @@ A `struct` creates an R `structure`, the name of the struct is used as `class`.
 ```vapour
 type userId: int
 
-type person: struct {
+type user: struct {
   userId,
   name: char,
   age: int
 }
 
-let john: person = person(
+let john: user = user(
   0,
   name = "John",
   age = 36
@@ -299,7 +299,7 @@ john = structure(
   0,
   name = "John",
   age = 36,
-  class = "person"
+  class = "user"
 )
 ```
 
@@ -404,27 +404,20 @@ how the environment is created.
 
 You can define lists of objects by preceding your type with `[]`.
 
-:::warning
-
-Known issue: the outer `people(...)` call is currently not transpiled
-to a `structure`, only the inner objects are.
-
-:::
-
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-type person: object {
+type user: object {
   name: char,
   age: int
 }
 
-type people: []person
+type users: []user
 
-let group: people = people(
-  person(name = "John", age = 36),
-  person(name = "Jane", age = 35)
+let group: users = users(
+  user(name = "John", age = 36),
+  user(name = "Jane", age = 35)
 )
 ```
 
@@ -434,10 +427,10 @@ let group: people = people(
 ```r
 group = structure(
   list(
-    structure(list(name = "John", age = 36), class = c("person", "list")),
-    structure(list(name = "Jane", age = 35), class = c("person", "list"))
+    structure(list(name = "John", age = 36), class = c("user", "list")),
+    structure(list(name = "Jane", age = 35), class = c("user", "list"))
   ),
-  class = c("people", "list")
+  class = c("users", "list")
 )
 ```
 

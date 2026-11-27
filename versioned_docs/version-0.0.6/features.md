@@ -55,14 +55,14 @@ let id: userid = 1.1
 # will fail, cannot use access operator on num
 id$inaccessible = 1
 
-type person: struct {
+type user: struct {
   int,
   name: char
 }
 
-let p: person = person(1, name = "John")
+let p: user = user(1, name = "John")
 
-# will fail, no x attribute on person
+# will fail, no x attribute on user
 print(p$x)
 
 # will fail, name is of wrong type
@@ -149,12 +149,12 @@ func reset(): null {
 Vapour checks that what you loop over can be iterated.
 
 ```vapour
-type person: struct {
+type user: struct {
   char,
   name: char
 }
 
-let p: person = person("a", name = "John")
+let p: user = user("a", name = "John")
 
 # will fail, a struct cannot be iterated
 for(let x: char in p) {
