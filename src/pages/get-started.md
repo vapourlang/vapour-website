@@ -27,7 +27,7 @@ The plugins will provide syntax highlighting as well as the LSP.
 With the language installed and your editor set up, you are ready to go!
 
 Vapour's syntax is somewhat different from that of R, you can see all the 
-ways in which it differs [here](/docs/syntax).
+ways in which it differs in the [guide](/guide/introduction).
 
 Vapour's extension is `.vp`, create your first script, `script.vp`.
 

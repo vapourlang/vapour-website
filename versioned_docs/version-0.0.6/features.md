@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Vapour checks for types (where it can), ensuring that your code is consistent
 and that you do not get caught by unexpected `NULL`s
-(see [null](/docs/types#null)), etc.
+(see [null](/guide/types#null)), etc.
 
 ```vapour
 let x: int = 1
@@ -165,7 +165,7 @@ for(let x: char in p) {
 ## Function calls
 
 Vapour checks the arguments passed to functions you declare,
-see [functions](/docs/functions#calling-functions).
+see [functions](/guide/functions#calling-functions).
 
 ## Missing check
 

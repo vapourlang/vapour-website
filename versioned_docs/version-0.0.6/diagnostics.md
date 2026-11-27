@@ -80,7 +80,7 @@ __Objects__
 ## Warnings
 
 - variable not found, e.g.: `print(x)` where `x` is not declared
-- argument might be missing, see [missing check](/docs/features#missing-check)
+- argument might be missing, see [missing check](/guide/features#missing-check)
 
 ## Info
 

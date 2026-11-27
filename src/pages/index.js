@@ -98,7 +98,7 @@ function Hero() {
             <Link className="button button--primary button--lg" to="/get-started">
               Get started
             </Link>
-            <Link className={clsx('button button--lg', styles.ghost)} to="/docs/introduction">
+            <Link className={clsx('button button--lg', styles.ghost)} to="/guide/introduction">
               Read the docs
             </Link>
           </div>

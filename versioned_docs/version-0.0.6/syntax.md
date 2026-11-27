@@ -150,7 +150,7 @@ let y: char = 'world'
 ## Comments
 
 Comments start with `#`, roxygen2 comments (`#'`) are kept as-is in the
-transpiled code so you can document [packages](/docs/packages).
+transpiled code so you can document [packages](/guide/packages).
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
@@ -236,7 +236,7 @@ x = c(1, 2, 3) |>
 
 Call functions from other packages with `::`, or `:::` for unexported
 functions, Vapour checks that the package is installed and that it
-exports the function (see [features](/docs/features#packages--functions)).
+exports the function (see [features](/guide/features#packages--functions)).
 
 ```vapour
 let x: char = tools::toTitleCase("hello")
@@ -446,6 +446,6 @@ let y: num = Inf
 :::info
 
 `NA` is a value, not a type, it is accepted by any vector type.
-Vapour does not check for `NA`s, see [types](/docs/types#null) for `NULL`.
+Vapour does not check for `NA`s, see [types](/guide/types#null) for `NULL`.
 
 :::

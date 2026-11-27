@@ -1,5 +1,5 @@
 ---
-toc_min_heading_level: 2
+title: Types
 ---
 
 import Tabs from '@theme/Tabs';
@@ -7,432 +7,273 @@ import TabItem from '@theme/TabItem';
 
 # Types
 
-## Built-in Types
+Every variable, argument, and return value in Vapour has a type.
+This chapter covers the built-in types and the rules Vapour uses to
+check them. You'll learn to define your own types in
+[custom types](./custom-types.md).
 
-__Vectors:__
+## Where types go
 
-- `int` - integer
-- `num` - numeric
-- `char` - character
-- `bool` - logical
-- `date` - date 
-- `posixct` - Posixct
-- `posixlt` - Posixlt
-- `complex` - complex
-- `raw` - raw
-- `any` - any
-- `null` - NULL
-
-__Objects:__
-
-These are used to [declare custom types](#objects), they cannot be used
-directly as the type of a variable, e.g.: `let x: list` is invalid.
-
-- `dataframe` - data.frame
-- `matrix` - matrix
-- `list` - list
-- `struct` - structure
-- `object` - named list 
-- `factor` - factor
-- `environment` - environment
-
-__Functions:__
-
-- `func` - function signature, see [callbacks](/docs/example-callbacks)
-
-:::info
-
-Inferring types for base R and other packages is on the roadmap but likely
-will take quite some time to achieve.
-
-:::
-
-## Usage 
-
-Types are __always preceded__ by a colon (`:`), e.g.: 
+A type always comes after a colon (`:`).
 
 ```vapour
 let x: int = 1
+
+func half(x: num): num {
+  stopifnot(!missing(x))
+  return x / 2
+}
 ```
 
-Note that R has no scalar, therefore where you might expect `let x: int`
-to declare a scalar it actually declares a vector.
+Types only exist in Vapour: they are checked, then removed from the R output.
 
-## Any
+## Built-in types
 
-:::warning
+| Type | R equivalent | Example value |
+|---|---|---|
+| `int` | integer | `1`, `1e3` |
+| `num` | numeric (double) | `1.5`, `1e-3` |
+| `char` | character | `"a"` |
+| `bool` | logical | `true` |
+| `complex` | complex | `1i` |
+| `raw` | raw | `as.raw(1)` |
+| `date` | `Date` | `Sys.Date()` |
+| `posixct` | `POSIXct` | `Sys.time()` |
+| `posixlt` | `POSIXlt` | `as.POSIXlt(Sys.time())` |
+| `null` | `NULL` | `NULL` |
+| `any` | anything | |
 
-Use type `any` as little as possible as it defeats the purpose of 
-a typed language.
+## There are no scalars
 
-:::
-
-You can use any if you cannot know the actual type,
-`any` means that any type is accepted.
+R has no scalars: a single number is a vector of length one.
+Vapour follows R, so `int` means "a vector of integers", whatever its
+length.
 
 ```vapour
-let x: any = sum(1, 2, 3)
+let one: int = 1
+let many: int = (1, 2, 3)
 ```
 
-## Multiple types
+## Vectors
 
-An object can be one of multiple types, separate the types with `|`.
+Vectors are written with parentheses, there is no need for `c()`.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-let x: int | char
-
-x = "hello"
-x = 2
+let ids: int = (1, 2, 3)
+let names: char = ("a", "b")
+let nothing_yet: int = ()
 ```
 
 </TabItem>
 <TabItem value="r" label="R">
 
 ```r
-x = "hello"
-x = 2
+ids = c(1, 2, 3)
+names = c("a", "b")
+nothing_yet = c()
 ```
 
 </TabItem>
 </Tabs>
 
-## Null
-
-Vapour checks for `NULL`: a variable or function can only
-be (or return) `NULL` if its type says so.
+All the elements of a vector must have the same type.
+R would quietly convert `c(1, "a")` into a character vector,
+Vapour reports it as an error instead.
 
 ```vapour
-# will fail, x cannot be NULL
+# error: vectors of different types (int, char)
+let mixed: int = (1, "a")
+```
+
+Note that `1` is an `int` and `2.5` a `num`, so `(1, 2.5)` mixes
+types too. Write `(1.0, 2.5)`.
+
+## `int` and `num`
+
+An `int` can be used wherever a `num` is expected, because every
+integer is a number. The reverse is not allowed, a `num` could
+lose its decimals.
+
+```vapour
+let a: num = 1         # fine
+
+# error: `b` expects `int`, got `num`
+let b: int = 1.5
+```
+
+Arithmetic follows the same logic: mixing `int` and `num` gives a `num`.
+
+```vapour
+let x: int = 1
+let y: num = x + 0.5   # fine
+
+# error: `z` expects `int`, got `num`
+let z: int = x + 0.5
+```
+
+## One of several types
+
+Sometimes a value can legitimately be one of several types.
+Separate the types with `|` to declare a *union*.
+
+```vapour
+let id: int | char = 42
+id = "unknown"
+```
+
+A union is wider than its members: you can put an `int` in an
+`int | char`, but not an `int | char` in an `int`, because it might
+be a `char`.
+
+```vapour
+let id: int | char = 42
+
+# error: `n` expects `int`, got `int, char`
+let n: int = id
+```
+
+## `null`
+
+In R any function can return `NULL`, and code that doesn't expect it
+fails later, far away from the cause.
+Vapour tracks `NULL`: a value can only be `NULL` if its type includes `null`.
+
+```vapour
+# error: `x` expects `char`, got `null`
 let x: char = NULL
 
-func lookup(x: int): int | null {
-  stopifnot(!missing(x))
+# fine
+let y: char | null = NULL
+```
 
-  if(x > 1) {
-    return x
+This matters most for functions that sometimes have nothing to return.
+Say so in the return type, and Vapour makes every caller deal with it.
+
+```vapour
+func find_user(id: int): char | null {
+  stopifnot(!missing(id))
+
+  if(id == 1) {
+    return "Ada"
   }
 
   return NULL
 }
 
-# will fail, lookup may return NULL
-let y: int = lookup(2)
+# error: `name` expects `char`, got `char, null`
+let name: char = find_user(2)
 
-# this works
-let z: int | null = lookup(2)
+# fine
+let maybe: char | null = find_user(2)
 ```
 
-:::info
+`NA` is different: it's a *value* that any vector type can hold,
+and Vapour does not check for it.
 
-`NA` is a value, not a type, Vapour does not check for `NA`s.
+## `any`
+
+`any` accepts anything. Use it when you really can't know the type,
+e.g.: a Shiny `input`, or the result of `readRDS()`.
+
+```vapour
+let config: any = readRDS("config.rds")
+```
+
+:::warning
+
+`any` switches off type checking for that value. Use it as little as you can.
 
 :::
 
-## Custom types
+`any` only goes one way: anything can go into an `any`,
+but an `any` can only go into another `any`.
 
-You can declare your own custom types with the `type` keyword.
+```vapour
+let a: any = 1
 
-### Vectors 
+# error: `b` expects `int`, got `any`
+let b: int = a
+```
 
-You can define simple types such as below, these can seem 
-underwhelming at first but quickly become interesting.
+## Aliases
+
+The simplest custom type gives a new name to an existing type.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-type userId: int
+type user_id: int
 
-let john: userId = 1
+let ada: user_id = 1
 ```
 
 </TabItem>
 <TabItem value="r" label="R">
 
 ```r
-john = 1
+ada = 1
 ```
 
 </TabItem>
 </Tabs>
 
-### Objects 
-
-You can define complex types such as `dataframe`, `list`, `object`, and `struct`.
-
-#### List 
-
-In Vapour a `list` is like a `list` in R but __cannot contained named objects,__
-see the `object` type for that effect.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
+This looks underwhelming, but it makes code self-documenting and
+prevents mix-ups. A value can go into the alias, but an alias does not
+go back into its underlying type.
 
 ```vapour
-type lst: list { int | char }
+type user_id: int
 
-let counts: lst = lst(1, "hello", 3, 4)
+let ada: user_id = 1
+
+# error: `n` expects `int`, got `user_id`
+let n: int = ada
 ```
 
-</TabItem>
-<TabItem value="r" label="R">
+A `user_id` can then never be passed by mistake to a function that
+expects some other `int`, like a count.
 
-```r
-counts = structure(
-  list(1, "hello", 3, 4),
-  class = c("lst", "list")
-)
-```
+## Values from R
 
-</TabItem>
-</Tabs>
-
-#### Dataframes
-
-The `dataframe` type creates a `data.frame`, it expects named, typed,
-vectors.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
+Vapour knows the types of the code you write in Vapour.
+It does not (yet) know the return types of R functions, so their
+results are accepted as any type.
 
 ```vapour
-type dataset: dataframe {
-  id: num,
-  name: char
-}
-
-let x: dataset = dataset(
-  id = 1..10,
-  name = "John"
-)
+# fine: sum() is an R function, its result is not checked
+let total: int = sum(1, 2, 3)
 ```
 
-</TabItem>
-<TabItem value="r" label="R">
+It's up to you to declare the right type.
+When you are not sure, check with `class()` in R.
 
-```r
-x = structure(
-  data.frame(
-    id = 1:10,
-    name = "John"
-  ),
-  class = c("dataset", "data.frame"),
-  names = c("id", "name")
-)
-```
+## How Vapour decides
 
-</TabItem>
-</Tabs>
+A value of type `S` can go into a variable, argument, or return of type `T` when:
 
-#### Object
+| Rule | Example |
+|---|---|
+| `S` and `T` are the same | `char` into `char` |
+| `S` is `int` and `T` is `num` | `1` into `num` |
+| `T` is a union containing `S` | `int` into `int \| char` |
+| `T` is `any` | anything into `any` |
+| `T` is an alias of `S` | `1` into `user_id` |
+| the value is `NA` | `NA` into anything |
 
-The `object` is a named `list`.
+Everything else is an error.
 
-:::info
+## Recap
 
-All attributes must be named in an `object`.
+- Types follow a colon: `let x: int`.
+- Every type is a vector type, there are no scalars.
+- Write vectors as `(1, 2, 3)`, with elements of the same type.
+- Use `|` for unions, `null` for values that may be `NULL`,
+  and `any` only as a last resort.
+- `type name: int` creates an alias.
 
-:::
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-type thing: object {
-  id: num,
-  name: char
-}
-
-let x: thing = thing(
-  id = 1..10,
-  name = "John"
-)
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-x = structure(
-  list(
-    id = 1:10,
-    name = "John"
-  ),
-  class = c("thing", "list")
-)
-```
-
-</TabItem>
-</Tabs>
-
-#### Structs
-
-A `struct` creates an R `structure`, the name of the struct is used as `class`.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-type userId: int
-
-type user: struct {
-  userId,
-  name: char,
-  age: int
-}
-
-let john: user = user(
-  0,
-  name = "John",
-  age = 36
-)
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-john = structure(
-  0,
-  name = "John",
-  age = 36,
-  class = "user"
-)
-```
-
-</TabItem>
-</Tabs>
-
-#### Matrices
-
-The `matrix` type creates a `matrix`, it expects a single type.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-type mat: matrix { num }
-
-let x: mat = mat(1..10)
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-x = structure(
-  matrix(
-    1:10
-  ),
-  class = c("mat", "matrix")
-)
-```
-
-</TabItem>
-</Tabs>
-
-#### Factor 
-
-The `factor` type creates a `factor`, it expects a single type.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-type fct: factor { char }
-
-let x: fct = fct(("a", "a", "b"))
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-x = structure(
-  factor(
-    c("a", "a", "b")
-  ),
-  class = c("fct", "factor")
-)
-```
-
-</TabItem>
-</Tabs>
-
-#### Environment
-
-The `environment` type creates an `environment`, with typed attributes.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-type counter: environment {
-  count: int
-}
-
-let c: counter = counter(count = 0)
-
-c$count = c$count + 1
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-c = structure(
-  list2env(
-    list(count = 0),
-    envir = new.env()
-  ),
-  class = c("counter", "environment")
-)
-
-c$count = c$count + 1
-```
-
-</TabItem>
-</Tabs>
-
-See the [`@environment` decorator](/docs/features#environment) to customise
-how the environment is created.
-
-#### Implied lists
-
-You can define lists of objects by preceding your type with `[]`.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-type user: object {
-  name: char,
-  age: int
-}
-
-type users: []user
-
-let group: users = users(
-  user(name = "John", age = 36),
-  user(name = "Jane", age = 35)
-)
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-group = structure(
-  list(
-    structure(list(name = "John", age = 36), class = c("user", "list")),
-    structure(list(name = "Jane", age = 35), class = c("user", "list"))
-  ),
-  class = c("users", "list")
-)
-```
-
-</TabItem>
-</Tabs>
+The precise rules are in the spec: [types](/spec#3-types) and
+[assignability](/spec#34-assignability).

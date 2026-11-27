@@ -1,99 +1,30 @@
+---
+title: Functions
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Functions & Methods
+# Functions
 
-## Introduction
+Functions are where types pay off the most. A typed function tells you
+what it needs and what it gives back, and Vapour checks every call.
 
-In Vapour functions are declared much differently than they are in R,
-methods even more so.
-This is both to make it more readable and easier to parse, R has some
-oddities with how methods are declared.
+## Declaring a function
 
-In R functions are declared like so:
-
-```r
-foo <- function(x) {
-  x + 1
-}
-```
-
-Whilst this works great for functions it becomes confusing
-when declaring methods, e.g.:
-
-```r
-foo.data.frame <- function(x) {}
-```
-
-In the above, it is actually impossible to tell whether we 
-are declaring:
-
-- A function called `foo.data.frame`
-- A method `foo` on `data.frame`
-- A method `foo.data` on `frame`
-
-Either method declarations should have been done differently, 
-or R should not have allowed `.` in function names, and other
-identifiers.
-
-Hence, Vapour changes the way functions and methods are declared.
-The way functions and methods are declared is taken from
-[Go](https://go.dev/).
-This is because the way methods are declared and dispatched in Go
-is very similar to R.
-
-## Return
-
-In Vapour `return` is a keyword rather than a function and is
-mandatory (except in functions that return `null`).
-Implicitly returning the last line is confusing.
-
-Take for instance the function below, it's very hard for anyone
-to guess what it actually returns.
-
-```r
-foo <- function(){
-  x <- list()
-  x$name <- 2
-}
-```
-
-The above actually returns `2`.
-Confusion only increases when the function makes use of branching.
-
-```r
-foo <- function(x = FALSE){
-  x <- list()
-  if(!x) {
-    x$valid <- 1
-  } else {
-    x$valid <- "hello"
-  }
-}
-```
-
-Therefore, we make the `return` keyword mandatory in Vapour.
-
-## Functions
-
-Functions are declared with the `func` keyword,
-we indicate the types of each argument as well as the type 
-the function returns.
-
-:::info
-
-In Vapour `return` is a keyword and is mandatory, this is what
-the language uses to know what is returned by functions.
-
-:::
+Declare a function with `func`, its name, its arguments with their
+types, and its return type.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
 func add(x: int, y: int): int {
+  stopifnot(!missing(x), !missing(y))
   return x + y
 }
+
+add(1, 2)
 ```
 
 </TabItem>
@@ -101,69 +32,99 @@ func add(x: int, y: int): int {
 
 ```r
 add = function(x, y) {
+  stopifnot(!missing(x), !missing(y))
   return(x + y)
 }
+
+add(1, 2)
 ```
 
 </TabItem>
 </Tabs>
 
-In R functions always return something there is no `void`,
-so use `null` instead.
+Read it as: *`add` takes `x`, an `int`, and `y`, an `int`, and returns an `int`*.
 
-<Tabs>
-<TabItem value="vp" label="Vapour">
+## `return` is required
 
-```vapour
-func add(x: char): null {
-  print(x)
-}
-```
-
-</TabItem>
-<TabItem value="r" label="R">
+In R a function returns its last expression, which isn't always obvious.
 
 ```r
-add = function(x) {
-  print(x)
+make <- function() {
+  x <- list()
+  x$name <- 2
+}
+
+make() # returns 2, not the list!
+```
+
+In Vapour, `return` is a keyword and it is required.
+Vapour checks that what you return matches the return type.
+
+```vapour
+func make(): int {
+  # error: `make` is missing return
+}
+
+func label(x: int): char {
+  stopifnot(!missing(x))
+  # error: return expects `char`, got `int`
+  return x
 }
 ```
 
-</TabItem>
-</Tabs>
+### Functions that return nothing
+
+Every R function returns something, there is no `void`.
+When a function is only called for what it does, not what it returns,
+give it the `null` return type. It doesn't need a `return`.
+
+```vapour
+func log_message(msg: char): null {
+  stopifnot(!missing(msg))
+  cat(msg, "\n")
+}
+```
 
 ## Arguments
 
-### Default values
+### Missing arguments
 
-Arguments can have default values, as in R.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
+In R, forgetting an argument only fails when the function uses it,
+often with a confusing error.
+Vapour warns about arguments without a default that are used without
+checking they were passed.
 
 ```vapour
+# warning: `x` might be missing
+func twice(x: int): int {
+  return x * 2
+}
+```
+
+There are two ways to fix it: check with `missing()`, or give the
+argument a default value.
+
+```vapour
+func twice(x: int): int {
+  stopifnot(!missing(x))
+  return x * 2
+}
+
 func greet(name: char = "World"): char {
   return sprintf("Hello, %s", name)
 }
+
+greet()       # "Hello, World"
+greet("Ada")  # "Hello, Ada"
 ```
 
-</TabItem>
-<TabItem value="r" label="R">
+### Checked calls
 
-```r
-greet = function(name = "World") {
-  return(sprintf("Hello, %s", name))
-}
-```
+Vapour checks every call to a function you declared:
 
-</TabItem>
-</Tabs>
-
-### Calling functions
-
-Vapour checks calls to the functions you declare:
-the type of each argument, that named arguments exist,
-and that you do not pass too many arguments.
+- each argument has the right type,
+- named arguments exist,
+- there are not too many arguments.
 
 ```vapour
 func add(x: int, y: int = 2): int {
@@ -171,54 +132,48 @@ func add(x: int, y: int = 2): int {
   return x + y
 }
 
-# this works
 add(1)
 add(y = 3, x = 1)
 
-# will fail, argument #1 expects int
+# error: argument #1 expects `int`, got `char`
 add("a")
 
-# will fail, there is no parameter z
+# error: could not find parameter `z`
 add(1, z = 2)
+
+# error: could not find parameter #3 (too many arguments?)
+add(1, 2, 3)
 ```
 
-Parameters must be unique.
+Calls to R functions are not checked, only calls to functions written
+in Vapour.
+
+### Variadic arguments
+
+`...` takes any number of arguments. Like any argument, it needs a type.
 
 ```vapour
-# will fail, x is duplicated
+func shout(...: char): null {
+  print(toupper(paste(...)))
+}
+
+shout("hello", "world")
+```
+
+### Unique names
+
+Each argument must have a unique name.
+
+```vapour
+# error: duplicated function parameter `x`
 func add(x: int, x: int): int {
   return x
 }
 ```
 
-### Variadic arguments
+## Several return types
 
-Use `...` for variadic arguments, it must be given a type like any other argument.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-func log_all(...: any): null {
-  print(paste(...))
-}
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-log_all = function(...) {
-  print(paste(...))
-}
-```
-
-</TabItem>
-</Tabs>
-
-### Multiple return types
-
-A function can return one of multiple types, separate the types with `|`.
+A function can return one of several types, use `|`.
 
 ```vapour
 func parse_id(x: char): int | char {
@@ -232,17 +187,20 @@ func parse_id(x: char): int | char {
 }
 ```
 
-## Anonymous Functions
+Include `null` when the function may return `NULL`, and callers will
+have to handle it, see [types](./types.md#null).
 
-Anonymous functions are declared as shown below, inspired from Javascript,
-unlike Javascript Vapour expects curly braces (`{}`).
+## Anonymous functions
+
+Functions without a name, e.g.: for `lapply`, use an arrow (`=>`).
+The braces are required.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-lapply(1..10, (x: int): int => {
-  return x + 1
+let doubled: any = lapply(1..3, (x: int): int => {
+  return x * 2
 })
 ```
 
@@ -250,150 +208,132 @@ lapply(1..10, (x: int): int => {
 <TabItem value="r" label="R">
 
 ```r
-lapply(1:10, function(x) {
-  return(x + 1)
+doubled = lapply(1:3, function(x) {
+  return(x * 2)
 })
 ```
 
 </TabItem>
 </Tabs>
 
-## Methods
+## Functions as arguments
 
-You can define methods on your custom types: place the type the method
-applies to in parentheses before the name of the function.
-This transpiles to an S3 method, `name.class`.
+When a function takes another function (a *callback*), you can declare
+the shape it must have with a function type: its argument types and
+its return type.
+
+```vapour
+type combine: func(int, int) int
+```
+
+This is the only place where types are not preceded by a colon.
+
+Use that type like any other, and Vapour checks every function passed
+to it.
+
+```vapour
+type combine: func(int, int) int
+
+func apply_pair(x: int, y: int, fn: combine): int {
+  stopifnot(!missing(x), !missing(y), !missing(fn))
+  return fn(x, y)
+}
+
+apply_pair(2, 3, (a: int, b: int): int => {
+  return a * b
+})
+
+# error: expected return `int`, got `char`
+apply_pair(2, 3, (a: int, b: int): char => {
+  return "nope"
+})
+```
+
+The [callbacks example](./example-callbacks.md) goes further.
+
+## Cleaning up with `defer`
+
+`defer` runs an anonymous function when the enclosing function exits,
+whether it returns normally or fails. Use it to close connections or
+remove temporary files. It transpiles to `on.exit`.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">
 
 ```vapour
-type car: struct {
-  int,
-  name: char
+func work(): null {
+  defer (): null => {
+    print("cleaning up")
+  }
+
+  print("working")
 }
 
-func (c: car) rename(name: char): car {
-  stopifnot(!missing(name))
-  c$name = name
-  return c
-}
+work()
+# [1] "working"
+# [1] "cleaning up"
 ```
 
 </TabItem>
 <TabItem value="r" label="R">
 
 ```r
-rename.car = function(c, name) {
-  stopifnot(!missing(name))
-  c$name = name
-  return(c)
+work = function() {
+  on.exit((function() {
+    print("cleaning up")
+  })())
+
+  print("working")
 }
+
+work()
 ```
 
 </TabItem>
 </Tabs>
 
-Declaring a generic with `@generic` is optional, without it only the
-method (`rename.car` above) is created, which is what you want when adding
-a method to an existing generic, e.g.: `print` or `format`.
+## Scope
 
-Vapour lets you know if you define the same method twice on a type.
+Each function body is a new scope:
 
-By default the class of an object is the name of its type,
-followed by the underlying R type, e.g.: `c("car")` for a `struct`,
-`c("user", "list")` for an `object`.
+- variables declared in a function are not visible outside of it,
+- a function can read variables from outside of it,
+- functions can be declared inside other functions.
 
-### Class Decorator
-
-You can use the decorator `@class` to customise the class assigned to your
-object if you are not happy with the above.
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-@class(a, thing, on, wheels)
-type vehicle: struct {
-  bool,
-  name: char
-}
-
-let train: vehicle = vehicle(
-  false,
-  name = "tchoo tchoo"
-)
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-train = structure(
-  FALSE,
-  name = "tchoo tchoo",
-  class = c("a", "thing", "on", "wheels")
-)
-```
-
-</TabItem>
-</Tabs>
-
-### Generic Decorator
-
-You can use the decorator `@generic` to define a generic
-
-<Tabs>
-<TabItem value="vp" label="Vapour">
-
-```vapour
-type user: object {
-  id: int,
-  name: char
-}
-
-@generic
-func (u: any) set_id(id: int): any
-
-func (u: user) set_id(id: int): user {
-  u$id = id
-  return u
-}
-```
-
-</TabItem>
-<TabItem value="r" label="R">
-
-```r
-set_id <- function(u, id) {
-  UseMethod("set_id")
-}
-
-set_id.user <- function(u, id) {
-  u$id = id
-  return(u)
-}
-```
-
-</TabItem>
-</Tabs>
+To change a variable from outside the function, use `<-`, see
+[variables](./variables.md#assigning-to-a-parent-variable).
 
 ## Names
 
-Functions cannot share a name with a type, nor with a function from base R.
+A function cannot have the same name as a type, another function,
+or a base R function. Overwriting `paste` or `c` is a classic way to
+break R code in confusing ways.
 
 ```vapour
 type user: object {
   name: char
 }
 
-# will fail, user is a type
+# error: functions and types cannot share name (`user`)
 func user(): null {
   print("hello")
 }
 
-# will fail, paste is a base R function
+# error: function `paste` is already defined
 func paste(x: char): char {
   return x
 }
 ```
+
+## Recap
+
+- `func name(arg: type): type { ... }` declares a function.
+- `return` is required, unless the return type is `null`.
+- Check arguments with `stopifnot(!missing(x))` or give them defaults.
+- Calls to your functions are checked: types, names, and number of arguments.
+- Anonymous functions: `(x: int): int => { ... }`.
+- Function types (`type f: func(int) int`) check callbacks.
+- `defer` runs code when the function exits.
+
+The precise rules are in the spec: [functions](/spec#42-functions),
+[anonymous functions](/spec#44-anonymous-functions), and [calls](/spec#61-calls).

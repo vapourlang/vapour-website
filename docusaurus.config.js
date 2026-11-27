@@ -39,6 +39,7 @@ const config = {
       "classic",
       ({
         docs: {
+          routeBasePath: "guide",
           sidebarPath: "./sidebars.js",
         },
         theme: {
@@ -79,7 +80,7 @@ const config = {
             type: "doc",
             docId : "introduction",
             position: "left",
-            label: "Docs",
+            label: "Guide",
           },
           {to: 'spec', label: 'Spec', position: 'left'},
           {to: 'blog', label: 'Blog', position: 'left'},
@@ -100,15 +101,19 @@ const config = {
         style: "light",
         links: [
           {
-            title: "Docs",
+            title: "Learn",
             items: [
               {
                 label: "Get Started",
                 to: "/get-started",
               },
               {
-                label: "Docs",
-                to: "/docs/introduction",
+                label: "Guide",
+                to: "/guide/introduction",
+              },
+              {
+                label: "Spec",
+                to: "/spec",
               },
             ],
           },

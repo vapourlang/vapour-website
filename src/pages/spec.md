@@ -16,7 +16,7 @@ Limitations of the current implementation are listed at the [end](#10-known-limi
 
 :::info
 
-The [documentation](/docs/introduction) explains how to use Vapour,
+The [guide](/guide/next/introduction) explains how to use Vapour, with examples,
 this page aims to be complete and precise.
 
 :::
@@ -359,7 +359,7 @@ for `pkg::fn` Vapour hints if the package is not installed or does not export `f
 ## 8. Diagnostics
 
 Checks are reported with a severity, only errors prevent transpilation,
-see [diagnostics](/docs/diagnostics) for the list.
+see [diagnostics](/guide/next/diagnostics) for the list.
 
 ## 9. Transpilation
 
@@ -386,7 +386,7 @@ see [diagnostics](/docs/diagnostics) for the list.
 Constants are not locked in R, they are only checked by Vapour.
 
 When transpiling a package (`-outdir=R`), the declared types are written
-to `inst/types.vp` so that other packages can use them (see [import & export](/docs/io)).
+to `inst/types.vp` so that other packages can use them (see [packages](/guide/next/packages#sharing-types-between-packages)).
 
 ## 10. Known limitations
 

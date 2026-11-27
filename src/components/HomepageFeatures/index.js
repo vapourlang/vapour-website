@@ -9,7 +9,7 @@ const FeatureList = [
       <>
         Leverage types to write more robust code.
         <br/>
-        <a className={styles.featureLink} href="/docs/types">Discover types!</a>
+        <a className={styles.featureLink} href="/guide/types">Discover types!</a>
       </>
     ),
   },
@@ -27,7 +27,7 @@ const FeatureList = [
       <>
         Use Vapour's improved syntax to write nicer, more readable code.
         <br/>
-        <a className={styles.featureLink} href="/docs/syntax">Take a look</a>
+        <a className={styles.featureLink} href="/guide/introduction">Take a look</a>
       </>
     ),
   },

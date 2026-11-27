@@ -38,7 +38,7 @@ directly as the type of a variable, e.g.: `let x: list` is invalid.
 
 __Functions:__
 
-- `func` - function signature, see [callbacks](/docs/example-callbacks)
+- `func` - function signature, see [callbacks](/guide/example-callbacks)
 
 :::info
 
@@ -397,7 +397,7 @@ c$count = c$count + 1
 </TabItem>
 </Tabs>
 
-See the [`@environment` decorator](/docs/features#environment) to customise
+See the [`@environment` decorator](/guide/features#environment) to customise
 how the environment is created.
 
 #### Implied lists

@@ -17,16 +17,25 @@ const sidebars = {
     'introduction',
     {
       type: 'category',
-      label: 'Docs',
+      label: 'The basics',
+      collapsed: false,
       items: [
-       'syntax',
-       'features',
-       'types',
-       'variables',
-       'functions',
-       'packages',
-       'io',
-       'diagnostics'
+        'first-program',
+        'variables',
+        'types',
+        'control-flow',
+        'functions'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Going further',
+      collapsed: false,
+      items: [
+        'custom-types',
+        'methods',
+        'packages',
+        'diagnostics'
       ]
     },
     {
@@ -35,7 +44,8 @@ const sidebars = {
       items: [
         'example-basic',
         'example-callbacks',
-        'example-s3'
+        'example-s3',
+        'example-shiny'
       ]
     }
   ],
