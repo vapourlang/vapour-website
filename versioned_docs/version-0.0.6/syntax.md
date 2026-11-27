@@ -138,12 +138,6 @@ while(i < 3) {
 </TabItem>
 </Tabs>
 
-:::warning
-
-`break`, `next`, and `repeat` are not yet supported.
-
-:::
-
 ## Strings
 
 Strings can use double or single quotes.
