@@ -141,7 +141,7 @@ while(i < 3) {
 ## Repeat, break, and next
 
 `repeat` loops until `break`, `next` skips to the next iteration,
-both work in any loop.
+both work in any loop, using them outside of a loop is an error.
 
 <Tabs>
 <TabItem value="vp" label="Vapour">

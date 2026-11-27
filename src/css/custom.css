@@ -70,14 +70,30 @@
 }
 
 /* ---------- Navbar: translucent, hairline border ---------- */
+/* The blur lives on a pseudo-element: backdrop-filter on .navbar itself
+   would make it the containing block of the fixed mobile sidebar,
+   clipping the menu to the navbar's height. */
 .navbar {
-  backdrop-filter: saturate(180%) blur(10px);
-  background-color: color-mix(in srgb, var(--ifm-background-color) 82%, transparent);
+  background-color: transparent;
   border-bottom: 1px solid var(--vp-border);
 }
 
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  background-color: color-mix(in srgb, var(--ifm-background-color) 82%, transparent);
+}
+
 [data-theme='dark'] .navbar {
-  background-color: rgba(27, 16, 42, 0.82) !important;
+  background-color: transparent !important;
+}
+
+[data-theme='dark'] .navbar::before {
+  background-color: rgba(27, 16, 42, 0.82);
 }
 
 .navbar__title {

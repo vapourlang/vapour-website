@@ -26,8 +26,7 @@ const sidebars = {
        'functions',
        'packages',
        'io',
-       'diagnostics',
-       'reference'
+       'diagnostics'
       ]
     },
     {

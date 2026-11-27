@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `break`, `next`, and `repeat`
+- `break`, `next`, and `repeat`, using `break` or `next` outside of a loop is an error
 - Complex literals, e.g.: `1i`, and fix lexing of `1L`, `0x10`, and `2.5e2`
 - Fix ranges starting with a variable, e.g.: `n..10`
 - Check nested attributes, e.g.: `a$b$c`

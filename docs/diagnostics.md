@@ -57,6 +57,7 @@ __Types__
 - using `$` on a vector type
 - unknown attribute on an object, or attribute of the wrong type
 - looping over a type that cannot be iterated
+- `break` or `next` used outside of a loop
 
 __Functions & methods__
 

@@ -1,19 +1,22 @@
 ---
+title: Specification
+description: The Vapour language specification
 toc_min_heading_level: 2
 toc_max_heading_level: 3
 ---
 
-# Language reference
+# Language specification
 
-This is the reference for the Vapour language as implemented in
-version 0.0.6. It describes what the language accepts, how it is checked,
+This is the specification of the Vapour language as implemented on the
+development branch, see the [changelog](/changelog) for changes since
+the last release. It describes what the language accepts, how it is checked,
 and what it transpiles to.
 
 Limitations of the current implementation are listed at the [end](#10-known-limitations).
 
 :::info
 
-The other pages of the documentation explain how to use Vapour,
+The [documentation](/docs/introduction) explains how to use Vapour,
 this page aims to be complete and precise.
 
 :::
@@ -301,6 +304,8 @@ repeat { ... }
 ```
 
 `break` exits a loop, `next` skips to the next iteration.
+Both must be used within a loop (`for`, `while`, or `repeat`),
+a function body starts outside of any loop.
 
 - Braces are required.
 - `if` can be used as an expression: `let x: int = if(a) { 1 } else { 2 }`.
@@ -391,7 +396,6 @@ Not yet supported:
 - `?` help
 - `raw` literals
 - nested inline types, e.g.: an `object` declared inside an `object`
-- checking that `break` and `next` are used within a loop
 
 Known issues:
 
